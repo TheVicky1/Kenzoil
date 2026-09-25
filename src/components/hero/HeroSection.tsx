@@ -3,8 +3,12 @@
 import React, { useRef } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
+import dynamic from "next/dynamic";
 import Container from "@/components/Container";
-import IndustrialWorld3D from "./IndustrialWorld3D";
+
+const IndustrialWorld3D = dynamic(() => import("./IndustrialWorld3D"), {
+  ssr: false,
+});
 
 export default function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
