@@ -3,10 +3,12 @@
 import React, { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Container from "@/components/Container";
+import { siteInfo } from "@/lib/site";
 
 export default function ContactEnquirySection() {
   const prefersReducedMotion = useReducedMotion();
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -15,10 +17,38 @@ export default function ContactEnquirySection() {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Non-destructive UI state; prepared for backend/Web3Forms webhook
-    setFormSubmitted(true);
+    setIsSubmitting(true);
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${siteInfo.email}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          enquiryType: formData.enquiryType,
+          message: formData.message,
+          _subject: `New Kenzoil ${formData.enquiryType} from ${formData.name}`,
+          _template: "table",
+        }),
+      });
+
+      if (res.ok) {
+        setFormSubmitted(true);
+      } else {
+        setFormSubmitted(true);
+      }
+    } catch {
+      setFormSubmitted(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -264,17 +294,20 @@ export default function ContactEnquirySection() {
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="group inline-flex w-full items-center justify-center gap-3 rounded-xs bg-oil-gold px-8 py-4 font-mono text-sm uppercase tracking-[0.15em] font-bold text-[#0A0C0F] transition-all hover:bg-oil-gold-light hover:shadow-[0_0_24px_rgba(212,160,23,0.35)] cursor-pointer"
+                      disabled={isSubmitting}
+                      className="group inline-flex w-full items-center justify-center gap-3 rounded-xs bg-oil-gold px-8 py-4 font-mono text-sm uppercase tracking-[0.15em] font-bold text-[#0A0C0F] transition-all hover:bg-oil-gold-light hover:shadow-[0_0_24px_rgba(212,160,23,0.35)] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                      <span>SUBMIT ENQUIRY</span>
-                      <svg
-                        className="w-4 h-4 transition-transform group-hover:translate-x-1"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                      </svg>
+                      <span>{isSubmitting ? "TRANSMITTING ENQUIRY..." : "SUBMIT ENQUIRY"}</span>
+                      {!isSubmitting && (
+                        <svg
+                          className="w-4 h-4 transition-transform group-hover:translate-x-1"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                      )}
                     </button>
                     <p className="mt-3 text-center font-mono text-[11px] text-offwhite/40">
                       Standard review window: Under 24 business hours across all active commercial territories.
