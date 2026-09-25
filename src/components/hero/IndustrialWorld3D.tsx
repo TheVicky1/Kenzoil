@@ -121,7 +121,7 @@ export default function IndustrialWorld3D() {
     // Narrow FOV (28 deg) for orthographic-like telephoto isometric compression
     const aspect = container.clientWidth / container.clientHeight;
     const camera = new THREE.PerspectiveCamera(28, aspect, 0.1, 200);
-    
+
     // Controlled isometric angle, framing campus perfectly to fill screen boundaries without huge gaps
     const baseCamPos = new THREE.Vector3(21, 23, 21);
     const camTarget = new THREE.Vector3(1.5, 0.8, -0.4);
@@ -139,7 +139,7 @@ export default function IndustrialWorld3D() {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.25;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
     // 5. High-Contrast Architectural Lighting Setup (No Black-on-Black & No Neon Blue Cast)
@@ -1146,13 +1146,13 @@ export default function IndustrialWorld3D() {
     window.addEventListener("resize", handleResize);
 
     // 9. ANIMATION LOOP
-    const startTime = performance.now();
+    const clock = new THREE.Clock();
     let animationFrameId: number;
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
 
-      const elapsedTime = (performance.now() - startTime) * 0.001;
+      const elapsedTime = clock.getElapsedTime();
 
       // Smooth mouse interpolation (Damping factor 0.04)
       mouseX += (targetMouseX - mouseX) * 0.04;
