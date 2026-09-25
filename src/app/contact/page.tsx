@@ -4,7 +4,6 @@ import ContactEnquirySection from "@/components/contact/ContactEnquirySection";
 import ContactDirectChannels from "@/components/contact/ContactDirectChannels";
 import ContactLocations from "@/components/contact/ContactLocations";
 import ContactMapBlock from "@/components/contact/ContactMapBlock";
-import ContactVisualBreak from "@/components/contact/ContactVisualBreak";
 import ContactCTA from "@/components/contact/ContactCTA";
 
 export const metadata: Metadata = {
@@ -31,10 +30,7 @@ export default function ContactPage() {
       {/* 5. Geospatial Map / Location Visual */}
       <ContactMapBlock />
 
-      {/* 6. Industrial Visual Break */}
-      <ContactVisualBreak />
-
-      {/* 7. Final Brand CTA */}
+      {/* 6. Final Brand CTA */}
       <ContactCTA />
     </div>
   );
