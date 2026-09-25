@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0c0f;
+  --foreground: #f7f5f2;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-editorial: var(--font-editorial), Georgia, Cambria, serif;
+  --font-serif: var(--font-editorial), Georgia, Cambria, serif;
+
+  /* Environment & Surfaces */
+  --color-obsidian: #060709;
+  --color-stage: #0a0c0f;
+  --color-surface: #11141a;
+  --color-surface-elevated: #161b24;
+  --color-surface-sunken: #07090c;
+  --color-charcoal: #0e1218;
+  --color-charcoal-light: #181e28;
+  --color-offwhite: #f7f5f2;
+
+  /* Disciplined Lubricant & Engineering Accents */
+  --color-oil-gold: #d98a3d;
+  --color-oil-gold-light: #f5af42;
+  --color-oil-amber-deep: #6b2f06;
+  --color-titanium-cobalt: #0284c7;
+  --color-rust: #b5502b;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system,
+    Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  background-color: #0a0c0f;
+}
+
+/* Hero pipe-flow overlay — traced SVG paths on top of the hero image.
+   Only stroke-dashoffset and opacity are ever animated. */
+@keyframes pipe-flow {
+  to {
+    stroke-dashoffset: -38;
+  }
+}
+
+@keyframes junction-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pipe-flow {
+  animation: pipe-flow 1.5s linear infinite;
+}
+
+.junction-glow {
+  animation: junction-glow 2.4s ease-in-out infinite;
+}
+
+/* Why Kenzoil pipe — a single soft highlight band drifting continuously
+   along the oil path. Independent of scroll: pure CSS, runs regardless of
+   page position. Path uses pathLength=100, so the offset is unit-agnostic. */
+@keyframes oil-sheen-flow {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.oil-sheen-flow {
+  animation: oil-sheen-flow 7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pipe-flow,
+  .junction-glow,
+  .oil-sheen-flow {
+    animation: none !important;
+  }
+}
