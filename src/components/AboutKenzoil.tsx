@@ -96,7 +96,7 @@ function HeroEnvironmentVisual({
   const id = useId().replace(/:/g, "_");
 
   return (
-    <div className="relative w-full h-full rounded-sm border border-white/[0.08] bg-[#11141A]/90 p-5 sm:p-7 md:p-8 backdrop-blur-md overflow-hidden shadow-2xl flex flex-col justify-between">
+    <div className="relative w-full h-full rounded-sm border border-white/[0.08] bg-[#11141A]/90 p-4 sm:p-5 md:p-6 backdrop-blur-md overflow-hidden shadow-2xl flex flex-col justify-between">
       {/* Dynamic ambient atmospheric lighting reacting to active environment */}
       <div
         aria-hidden="true"
@@ -125,7 +125,7 @@ function HeroEnvironmentVisual({
       />
 
       {/* Canvas Top Bar: Active Environment indicator & title */}
-      <div className="relative z-10 flex items-center justify-between border-b border-offwhite/10 pb-3 sm:pb-4">
+      <div className="relative z-10 flex items-center justify-between border-b border-offwhite/10 pb-2 sm:pb-3">
         <div className="flex items-center gap-2.5">
           <span
             className="h-2 w-2 rounded-full animate-pulse"
@@ -138,7 +138,7 @@ function HeroEnvironmentVisual({
       </div>
 
       {/* Canvas Center: Authentic Industrial Machinery Schematic SVG */}
-      <div className="relative z-10 mt-4 sm:mt-5 flex-1 min-h-[280px] sm:min-h-[320px] w-full flex items-center justify-center rounded-sm border border-offwhite/10 bg-[#07080B]/90 overflow-hidden">
+      <div className="relative z-10 mt-3 sm:mt-4 flex-1 min-h-[200px] sm:min-h-[230px] w-full flex items-center justify-center rounded-sm border border-offwhite/10 bg-[#07080B]/90 overflow-hidden">
         {environment.id === "heavy-transport" && (
           /* Heavy Transport: Piston-Cylinder Combustion & Hydrodynamic Skirt Film */
           <svg
@@ -410,16 +410,16 @@ export default function AboutKenzoil() {
       {/* ================================================================== */}
       {/* 02. CHAPTER 1: BRAND MANIFESTO HERO                                */}
       {/* ================================================================== */}
-      <section className="relative pt-24 pb-20 md:pt-32 md:pb-28 border-b border-offwhite/10">
+      <section className="relative py-12 sm:py-16 md:py-20 border-b border-offwhite/10">
         <Container>
           {/* Eyebrow badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-oil-gold/30 bg-oil-gold/10 px-3.5 py-1 text-xs font-mono uppercase tracking-widest text-oil-gold-light mb-6 sm:mb-8">
+          <div className="inline-flex items-center gap-2 rounded-full border border-oil-gold/30 bg-oil-gold/10 px-3.5 py-1 text-xs font-mono uppercase tracking-widest text-oil-gold-light mb-4 sm:mb-5">
             <span className="h-1.5 w-1.5 rounded-full bg-oil-gold animate-pulse" />
             ABOUT KENZOIL
           </div>
 
-          {/* Giant Editorial Manifesto Headline */}
-          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight leading-[1.02] uppercase text-offwhite max-w-5xl">
+          {/* Refined Editorial Manifesto Headline */}
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05] uppercase text-offwhite max-w-4xl">
             Engineered For
             <br />
             The Machines That
@@ -430,14 +430,14 @@ export default function AboutKenzoil() {
           </h2>
 
           {/* Sub-Manifesto & Narrative Lead */}
-          <div className="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <p className="lg:col-span-7 text-lg sm:text-xl md:text-2xl text-offwhite/80 leading-relaxed font-normal">
+          <div className="mt-6 sm:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <p className="lg:col-span-7 text-base sm:text-lg md:text-xl text-offwhite/80 leading-relaxed font-normal">
               Industrial machinery does not stop because the shift ends. It stops
               when friction, thermal oxidation, and molecular wear win. We engineer
               the physical and chemical barrier that guarantees they do not.
             </p>
 
-            <div className="lg:col-span-5 flex flex-col gap-2 text-xs font-mono text-offwhite/50 border-l border-offwhite/15 pl-5 sm:pl-6">
+            <div className="lg:col-span-5 flex flex-col gap-1.5 text-xs font-mono text-offwhite/50 border-l border-offwhite/15 pl-4 sm:pl-5">
               <span className="text-oil-gold uppercase tracking-wider font-semibold">
                 CORE OPERATIONAL IMPERATIVE
               </span>
@@ -613,26 +613,26 @@ export default function AboutKenzoil() {
       {/* ================================================================== */}
       {/* 04. WHERE KENZOIL PROTECTS: HERO INDUSTRIAL VISUAL SYSTEM          */}
       {/* ================================================================== */}
-      <section id="where-kenzoil-protects" className="relative py-24 md:py-32 border-b border-offwhite/10 bg-gradient-to-b from-transparent via-[#0B0E14]/60 to-transparent">
+      <section id="where-kenzoil-protects" className="relative py-12 sm:py-16 md:py-20 border-b border-offwhite/10 bg-gradient-to-b from-transparent via-[#0B0E14]/60 to-transparent">
         <Container>
           {/* Section Editorial Header */}
-          <div className="max-w-3xl mb-12 sm:mb-16">
-            <div className="flex items-center gap-3 mb-3">
-              <span className="h-0.5 w-8 bg-oil-gold" />
-              <span className="text-xs font-mono uppercase tracking-[0.2em] text-oil-gold font-semibold">
+          <div className="max-w-3xl mb-6 sm:mb-8">
+            <div className="flex items-center gap-3 mb-2">
+              <span className="h-0.5 w-6 bg-oil-gold" />
+              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-oil-gold font-semibold">
                 OPERATIONAL REALMS
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tight text-offwhite leading-[1.04]">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight text-offwhite leading-[1.04]">
               Where Kenzoil Protects
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-offwhite/75 leading-relaxed">
+            <p className="mt-2 text-sm sm:text-base text-offwhite/75 leading-relaxed">
               From high-torque freight powertrains to high-speed textile spindles, Kenzoil fluids maintain unbroken hydrodynamic separation across demanding operating environments.
             </p>
           </div>
 
           {/* Mobile Category Tab Selector */}
-          <div className="lg:hidden flex overflow-x-auto gap-2 pb-4 mb-6 scrollbar-none">
+          <div className="lg:hidden flex overflow-x-auto gap-2 pb-3 mb-5 scrollbar-none">
             {PROTECTED_ENVIRONMENTS.map((item, idx) => {
               const isSelected = activeSectorIndex === idx;
               return (
@@ -640,7 +640,7 @@ export default function AboutKenzoil() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveSectorIndex(idx)}
-                  className={`px-3.5 py-2 rounded-xs text-xs font-mono uppercase tracking-wider whitespace-nowrap transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-xs text-[11px] font-mono uppercase tracking-wider whitespace-nowrap transition-all cursor-pointer ${
                     isSelected
                       ? "bg-oil-gold text-obsidian font-bold shadow-md"
                       : "bg-[#11141A] text-offwhite/70 border border-white/10"
@@ -653,10 +653,10 @@ export default function AboutKenzoil() {
           </div>
 
           {/* Desktop & Tablet: Interactive Application List & Hero Visual Canvas */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-stretch">
             
             {/* Left 5 Columns: Interactive Application Items (Hover & Click Supported) */}
-            <div className="lg:col-span-5 flex flex-col gap-3">
+            <div className="lg:col-span-5 flex flex-col justify-between gap-2.5 h-full">
               {PROTECTED_ENVIRONMENTS.map((item, idx) => {
                 const isHovered = activeSectorIndex === idx;
                 return (
@@ -666,15 +666,15 @@ export default function AboutKenzoil() {
                     onMouseEnter={() => setActiveSectorIndex(idx)}
                     onFocus={() => setActiveSectorIndex(idx)}
                     onClick={() => setActiveSectorIndex(idx)}
-                    className={`group w-full text-left transition-all duration-300 p-4 sm:p-5 rounded-sm border cursor-pointer select-none ${
+                    className={`group w-full text-left transition-all duration-300 px-4 py-3 rounded-sm border cursor-pointer select-none flex-1 flex items-center ${
                       isHovered
-                        ? "border-oil-gold/60 bg-[#161B24] shadow-[0_0_30px_rgba(245,158,11,0.12)] opacity-100"
+                        ? "border-oil-gold/60 bg-[#161B24] shadow-[0_0_20px_rgba(245,158,11,0.1)] opacity-100"
                         : "border-white/[0.08] bg-[#11141A]/50 opacity-60 hover:opacity-90 hover:bg-[#11141A]"
                     }`}
                   >
                     <h3
-                      className={`text-base sm:text-lg lg:text-xl font-bold tracking-tight transition-colors ${
-                        isHovered ? "text-offwhite" : "text-offwhite/85"
+                      className={`text-xs sm:text-sm lg:text-base font-semibold tracking-tight transition-colors ${
+                        isHovered ? "text-offwhite font-bold" : "text-offwhite/85"
                       }`}
                     >
                       {item.title}
