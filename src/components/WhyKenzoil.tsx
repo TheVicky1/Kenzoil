@@ -849,20 +849,6 @@ export default function WhyKenzoil() {
         </div>
       </div>
 
-      {/* ==================================================================== */}
-      {/* 3. SECTION OUTRO STATEMENT                                           */}
-      {/* Clean, spacious transition block; guaranteed zero collision with pipe */}
-      {/* ==================================================================== */}
-      <div className="relative z-20 text-center py-16 sm:py-24 border-t border-white/[0.06] mt-4">
-        <Container>
-          <p className="font-editorial text-2xl sm:text-3xl md:text-4xl text-offwhite/90 tracking-tight">
-            Protection that keeps motion moving.
-          </p>
-          <p className="mt-2 font-mono text-xs sm:text-[13px] uppercase tracking-[0.25em] text-oil-gold/80">
-            Continuous Lubrication Integrity Across Every Cycle
-          </p>
-        </Container>
-      </div>
 
       {/* ==================================================================== */}
       {/* 4. MOBILE & TABLET RESPONSIVE FLOW (< 1024px)                        */}
