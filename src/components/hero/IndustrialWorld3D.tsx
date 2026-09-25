@@ -139,7 +139,7 @@ export default function IndustrialWorld3D() {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.25;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     container.appendChild(renderer.domElement);
 
     // 5. High-Contrast Architectural Lighting Setup (No Black-on-Black & No Neon Blue Cast)
@@ -1146,13 +1146,13 @@ export default function IndustrialWorld3D() {
     window.addEventListener("resize", handleResize);
 
     // 9. ANIMATION LOOP
-    const clock = new THREE.Clock();
+    const startTime = performance.now();
     let animationFrameId: number;
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
 
-      const elapsedTime = clock.getElapsedTime();
+      const elapsedTime = (performance.now() - startTime) * 0.001;
 
       // Smooth mouse interpolation (Damping factor 0.04)
       mouseX += (targetMouseX - mouseX) * 0.04;
