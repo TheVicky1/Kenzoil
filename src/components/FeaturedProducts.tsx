@@ -216,6 +216,7 @@ export default function FeaturedProducts() {
                     alt={`${current.name} - ${current.applicationTag}`}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 460px"
+                    priority
                     className="object-cover transition-transform duration-700 ease-out hover:scale-105"
                   />
 
@@ -252,11 +253,10 @@ export default function FeaturedProducts() {
                       setActiveIndex(index);
                     }
                   }}
-                  className={`group relative flex flex-col justify-center rounded-xs px-3.5 py-2.5 text-left transition-all duration-300 focus:outline-hidden focus-visible:ring-1 focus-visible:ring-oil-gold cursor-pointer min-h-[68px] border ${
-                    isActive
+                  className={`group relative flex flex-col justify-center rounded-xs px-3.5 py-2.5 text-left transition-all duration-300 focus:outline-hidden focus-visible:ring-1 focus-visible:ring-oil-gold cursor-pointer min-h-[68px] border ${isActive
                       ? "bg-[#161B24] border-white/15 shadow-[0_8px_20px_-6px_rgba(0,0,0,0.7)]"
                       : "bg-[#11141A]/60 border-white/[0.05] hover:bg-[#161B24]/70 hover:border-white/10"
-                  }`}
+                    }`}
                 >
                   {/* Active top line */}
                   {isActive && (
@@ -268,21 +268,19 @@ export default function FeaturedProducts() {
                   )}
 
                   <p
-                    className={`text-xs sm:text-sm font-semibold tracking-tight transition-colors leading-snug ${
-                      isActive
+                    className={`text-xs sm:text-sm font-semibold tracking-tight transition-colors leading-snug ${isActive
                         ? "text-offwhite"
                         : "text-offwhite/75 group-hover:text-offwhite"
-                    }`}
+                      }`}
                   >
                     {product.name}
                   </p>
 
                   <p
-                    className={`mt-0.5 font-mono text-[11px] transition-colors ${
-                      isActive
+                    className={`mt-0.5 font-mono text-[11px] transition-colors ${isActive
                         ? "text-oil-gold font-medium"
                         : "text-oil-gold/80 group-hover:text-oil-gold"
-                    }`}
+                      }`}
                   >
                     {product.applicationTag}
                   </p>
