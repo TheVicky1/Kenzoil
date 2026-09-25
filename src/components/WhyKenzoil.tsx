@@ -413,31 +413,6 @@ export default function WhyKenzoil() {
       ref={sectionRef}
       className="relative w-full bg-[#0A0C0F] text-offwhite border-t border-white/[0.06] overflow-hidden"
     >
-      {/* Scoped CSS Keyframe Animations for Fluid Sheen & Streamlines */}
-      <style jsx>{`
-        @keyframes oilSheenDrift {
-          0% {
-            stroke-dashoffset: 0;
-          }
-          100% {
-            stroke-dashoffset: -120;
-          }
-        }
-        @keyframes oilShearSlow {
-          0% {
-            stroke-dashoffset: 0;
-          }
-          100% {
-            stroke-dashoffset: -90;
-          }
-        }
-        .oil-sheen-drift {
-          animation: oilSheenDrift 4.5s linear infinite;
-        }
-        .oil-shear-slow {
-          animation: oilShearSlow 7s linear infinite;
-        }
-      `}</style>
 
       {/* Subtle Atmospheric Background Gradients */}
       <div

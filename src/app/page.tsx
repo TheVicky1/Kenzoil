@@ -1,6 +1,7 @@
 import Container from "@/components/Container";
 import HeroSection from "@/components/hero/HeroSection";
 import FeaturedProducts from "@/components/FeaturedProducts";
+import WhyKenzoil from "@/components/WhyKenzoil";
 import CinematicLogoReveal from "@/components/CinematicLogoReveal";
 import AboutKenzoil from "@/components/AboutKenzoil";
 import GlowCarousel from "@/components/motion/GlowCarousel";
@@ -46,6 +47,11 @@ export default function Home() {
       {/* FEATURED PRODUCTS (REFINED DARK INDUSTRIAL SPOTLIGHT)                */}
       {/* ==================================================================== */}
       <FeaturedProducts />
+
+      {/* ==================================================================== */}
+      {/* WHY KENZOIL (3D SERPENTINE CONTINUOUS LUBRICATION CONDUIT)           */}
+      {/* ==================================================================== */}
+      <WhyKenzoil />
 
       {/* ==================================================================== */}
       {/* CINEMATIC LOGO REVEAL (320VH CONTINUOUS DARK SPATIAL EXPERIENCE)     */}

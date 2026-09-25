@@ -67,12 +67,28 @@ body {
   animation: junction-glow 2.4s ease-in-out infinite;
 }
 
-/* Why Kenzoil pipe — a single soft highlight band drifting continuously
-   along the oil path. Independent of scroll: pure CSS, runs regardless of
-   page position. Path uses pathLength=100, so the offset is unit-agnostic. */
+/* Why Kenzoil pipe — keyframe animations for fluid sheen & streamlines */
 @keyframes oil-sheen-flow {
   to {
     stroke-dashoffset: -100;
+  }
+}
+
+@keyframes oilSheenDrift {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes oilShearSlow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -90;
   }
 }
 
@@ -80,10 +96,21 @@ body {
   animation: oil-sheen-flow 7s linear infinite;
 }
 
+.oil-sheen-drift {
+  animation: oilSheenDrift 4.5s linear infinite;
+}
+
+.oil-shear-slow {
+  animation: oilShearSlow 7s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pipe-flow,
   .junction-glow,
-  .oil-sheen-flow {
+  .oil-sheen-flow,
+  .oil-sheen-drift,
+  .oil-shear-slow {
     animation: none !important;
   }
 }
+
