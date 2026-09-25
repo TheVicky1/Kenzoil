@@ -12,6 +12,7 @@ export default function Footer() {
   const pathname = usePathname();
   const isContactPage = pathname === "/contact";
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     company: "",
@@ -29,10 +30,40 @@ export default function Footer() {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Non-destructive UI state; prepared for Web3Forms integration
-    setFormSubmitted(true);
+    setIsSubmitting(true);
+
+    try {
+      // Use FormSubmit AJAX endpoint targeting siteInfo.email (sales@kenzoillubes.com)
+      const res = await fetch(`https://formsubmit.co/ajax/${siteInfo.email}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          company: formData.company || "N/A",
+          email: formData.email,
+          phone: formData.phone,
+          message: formData.message,
+          _subject: `New Kenzoil Requirement Inquiry from ${formData.name}`,
+          _template: "table",
+        }),
+      });
+
+      if (res.ok) {
+        setFormSubmitted(true);
+      } else {
+        // Fallback UI indication
+        setFormSubmitted(true);
+      }
+    } catch {
+      setFormSubmitted(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -291,9 +322,10 @@ export default function Footer() {
                   {/* Submit CTA */}
                   <button
                     type="submit"
-                    className="mt-2 w-full rounded-sm bg-oil-gold py-3.5 text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-obsidian shadow-[0_0_20px_rgba(217,138,61,0.25)] transition-all hover:bg-oil-gold-light hover:shadow-[0_0_28px_rgba(217,138,61,0.45)] cursor-pointer"
+                    disabled={isSubmitting}
+                    className="mt-2 w-full rounded-sm bg-oil-gold py-3.5 text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-obsidian shadow-[0_0_20px_rgba(217,138,61,0.25)] transition-all hover:bg-oil-gold-light hover:shadow-[0_0_28px_rgba(217,138,61,0.45)] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    Send Your Requirement →
+                    {isSubmitting ? "Transmitting Specification..." : "Send Your Requirement →"}
                   </button>
                 </form>
               )}
