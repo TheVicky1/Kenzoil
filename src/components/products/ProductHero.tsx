@@ -18,7 +18,7 @@ export default function ProductHero({
   onSelectCategory,
 }: ProductHeroProps) {
   return (
-    <section className="relative w-full border-b border-white/[0.08] bg-[#060709] overflow-hidden pt-32 pb-16 sm:pt-36 sm:pb-20 md:pt-40 md:pb-24">
+    <section className="relative w-full border-b border-white/[0.08] bg-[#060709] overflow-hidden pt-32 pb-16 sm:pt-36 sm:pb-20 md:pt-40 md:pb-24 min-h-[460px] sm:min-h-[500px] md:min-h-[540px] flex flex-col justify-center">
       {/* Background Visual: Precision Macro Lubricant Shearing */}
       <div
         aria-hidden="true"
@@ -30,11 +30,11 @@ export default function ProductHero({
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-30 scale-105"
+          className="object-cover object-center opacity-55 scale-105"
         />
-        {/* Layered Gradient Shield for impeccable text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#060709]/80 via-[#0A0C0F]/85 to-[#0A0C0F]" />
-        <div className="absolute inset-0 bg-radial-at-c from-transparent via-[#0A0C0F]/60 to-[#0A0C0F]" />
+        {/* Layered Gradient Shield for text legibility with enhanced visual clarity */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#060709]/45 via-[#0A0C0F]/50 to-[#0A0C0F]/90" />
+        <div className="absolute inset-0 bg-radial-at-c from-transparent via-[#0A0C0F]/35 to-[#0A0C0F]/85" />
         <div className="absolute -left-20 top-1/4 h-[500px] w-[500px] rounded-full bg-amber-500/[0.06] blur-[140px]" />
       </div>
 
