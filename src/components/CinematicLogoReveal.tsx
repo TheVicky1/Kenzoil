@@ -416,7 +416,6 @@ export default function CinematicLogoReveal() {
                 <KenzoilLogo
                   size="100%"
                   className="transition-transform duration-300"
-                  priority
                 />
               </div>
             </motion.div>

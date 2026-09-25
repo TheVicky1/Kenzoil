@@ -216,7 +216,6 @@ export default function FeaturedProducts() {
                     alt={`${current.name} - ${current.applicationTag}`}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 460px"
-                    priority
                     className="object-cover transition-transform duration-700 ease-out hover:scale-105"
                   />
 

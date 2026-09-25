@@ -109,7 +109,6 @@ function OrbitalCardFace({
           alt={`${item.name} industrial lubrication application`}
           fill
           sizes="(max-width: 640px) 280px, 300px"
-          priority={isCenter}
           className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
         />
 

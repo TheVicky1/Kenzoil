@@ -25,7 +25,6 @@ export default function AboutLeadership() {
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 45vw, 460px"
                   className="object-cover object-top filter contrast-[1.02]"
-                  priority
                 />
 
                 {/* Controlled Dark Base Gradient for Text Grounding */}
