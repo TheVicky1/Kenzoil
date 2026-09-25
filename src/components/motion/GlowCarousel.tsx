@@ -96,11 +96,10 @@ function OrbitalCardFace({
   return (
     <Link
       href={`/products#${item.slug}`}
-      className={`group flex h-[440px] w-[280px] sm:w-[295px] flex-col justify-between overflow-hidden rounded-xs border transition-all duration-300 ease-out select-none bg-gradient-to-b from-[#141820] via-[#101319] to-[#0A0C0F] ${
-        isCenter
+      className={`group flex h-[440px] w-[280px] sm:w-[295px] flex-col justify-between overflow-hidden rounded-xs border transition-all duration-300 ease-out select-none bg-gradient-to-b from-[#141820] via-[#101319] to-[#0A0C0F] ${isCenter
           ? "border-amber-500/60 shadow-[0_24px_50px_-12px_rgba(0,0,0,0.95),0_0_28px_-4px_rgba(217,138,61,0.25)]"
           : "border-white/[0.08] shadow-[0_16px_36px_-16px_rgba(0,0,0,0.85)] hover:border-white/20"
-      }`}
+        }`}
     >
       {/* 1. Cinematic Photographic Panel */}
       <div className="relative h-[200px] w-full overflow-hidden bg-[#0A0C0F] border-b border-white/[0.08]">
@@ -109,6 +108,7 @@ function OrbitalCardFace({
           alt={`${item.name} industrial lubrication application`}
           fill
           sizes="(max-width: 640px) 280px, 300px"
+          priority={isCenter}
           className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
         />
 
