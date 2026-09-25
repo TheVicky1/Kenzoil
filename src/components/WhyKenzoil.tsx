@@ -665,21 +665,7 @@ export default function WhyKenzoil() {
               style={{ pathLength: smoothProgress }}
             />
 
-            {/* 4d. Viscous Laminar Shear Streamline (Internal flow velocity) */}
-            <motion.path
-              d={DESKTOP_SERPENTINE_PATH}
-              fill="none"
-              stroke="#ffd885"
-              strokeWidth="4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeDasharray="45 85"
-              opacity="0.55"
-              className="oil-shear-slow"
-              style={{ pathLength: smoothProgress }}
-            />
-
-            {/* 4e. Cylindrical Gloss Specular Highlight (Liquid surface curvature) */}
+            {/* 4d. Cylindrical Gloss Specular Highlight (Liquid surface curvature) */}
             <motion.path
               d={DESKTOP_SERPENTINE_PATH}
               fill="none"
@@ -688,20 +674,6 @@ export default function WhyKenzoil() {
               strokeLinecap="round"
               strokeLinejoin="round"
               opacity="0.85"
-              style={{ pathLength: smoothProgress }}
-            />
-
-            {/* 4f. Moving Surface Sheen Waves (Dynamic liquid gloss life) */}
-            <motion.path
-              d={DESKTOP_SERPENTINE_PATH}
-              fill="none"
-              stroke="#ffffff"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeDasharray="20 110"
-              opacity="0.5"
-              className="oil-sheen-drift"
               style={{ pathLength: smoothProgress }}
             />
 
