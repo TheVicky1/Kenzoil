@@ -24,6 +24,11 @@ const newsreader = Newsreader({
 export const metadata: Metadata = {
   title: "Kenzoil Lubricants",
   description: "Automotive, industrial, and specialty lubricants from Kenzoil.",
+  icons: {
+    icon: "/images/brand/kenzoil-emblem.svg",
+    shortcut: "/images/brand/kenzoil-emblem.svg",
+    apple: "/images/brand/kenzoil-emblem.svg",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
