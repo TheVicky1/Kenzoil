@@ -35,7 +35,7 @@ export default function Footer() {
     setIsSubmitting(true);
 
     try {
-      // Use FormSubmit AJAX endpoint targeting siteInfo.email (sales@kenzoillubes.com)
+      // Use FormSubmit AJAX endpoint targeting siteInfo.email (patelmilan98980@gmail.com)
       const res = await fetch(`https://formsubmit.co/ajax/${siteInfo.email}`, {
         method: "POST",
         headers: {

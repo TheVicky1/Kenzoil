@@ -1,6 +1,6 @@
 export const siteInfo = {
   phone: "+91 99099 86900",
-  email: "sales@kenzoillubes.com",
+  email: "patelmilan98980@gmail.com",
   factoryAddress:
     "PLOT NO. 905/11/14, G.I.D.C. Panoli - 394116, Gujarat (India)",
   officeAddress:
